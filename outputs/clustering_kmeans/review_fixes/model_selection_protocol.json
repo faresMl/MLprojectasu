@@ -1,0 +1,35 @@
+{
+  "purpose": "Complete K-Means review adjustments before comparing algorithm families",
+  "recorded_stage": "After exploratory k and feature-weight searches; before the additional init/n_init tuning runs. Do not describe this as pre-registered selection for prior experiments.",
+  "preferred_k_from_previous_experiments": 6,
+  "representation": "Original 7 core booking features, 50/50 training-fitted block weighting",
+  "search": {
+    "k": [
+      4,
+      6,
+      8
+    ],
+    "init": [
+      "k-means++",
+      "random"
+    ],
+    "n_init": [
+      1,
+      10,
+      20
+    ],
+    "seed_comparison": [
+      42,
+      7,
+      21
+    ],
+    "max_iter": 300
+  },
+  "fixed_sample": "Previously saved 2,000 validation source rows",
+  "hyperparameter_ranking": "Within k=6, require mean seed ARI >= 0.95 and smallest validation cluster >= 2.5%; rank eligible settings by fixed-2,000-validation Silhouette (highest wins), then ARI. Other k are benchmarks, not retrospectively hidden.",
+  "full_validation_check": "Calculate exact all-12,068-row silhouette for original k=3 and selected k=6 using chunked distances; this is a reporting/confirmation check and is not used to revise the frozen hyperparameter choice.",
+  "train_metric": "Exact silhouette within the fixed 10,000-row train cohort",
+  "future_cross_algorithm_rule": "All algorithm comparisons on the fixed common 10,000-row training cohort must refit each algorithm on that same cohort. Train-fitted deployable models are scored on full validation separately.",
+  "score_note": "Validation scores are model-selection-set results, not independent test results",
+  "test_used": false
+}
