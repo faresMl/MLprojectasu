@@ -1,0 +1,51 @@
+{
+  "model_file": "kmeans_k6_tuned.joblib",
+  "model_sha256": "3a39633a5d13862337bdbbc36fa88ce3a8bbbd8ea404a03ad8a236dd21ca02d7",
+  "k": 6,
+  "fit_seed": 42,
+  "selected_hyperparameters": {
+    "init": "k-means++",
+    "n_init": 10,
+    "max_iter": 300
+  },
+  "naming_method": "Hungarian overlap matching to original interpreted k=6 training labels",
+  "cluster_names": {
+    "0": {
+      "name": "Early group reservations",
+      "reference_cluster": 0,
+      "train_cluster_count": 10782,
+      "fraction_matching_reference": 1.0
+    },
+    "1": {
+      "name": "Room-D, mostly online reservations",
+      "reference_cluster": 1,
+      "train_cluster_count": 7705,
+      "fraction_matching_reference": 1.0
+    },
+    "2": {
+      "name": "Standard online room-A reservations",
+      "reference_cluster": 2,
+      "train_cluster_count": 15516,
+      "fraction_matching_reference": 1.0
+    },
+    "3": {
+      "name": "Short-notice short-stay mixed-channel reservations",
+      "reference_cluster": 3,
+      "train_cluster_count": 7139,
+      "fraction_matching_reference": 1.0
+    },
+    "4": {
+      "name": "Offline agency reservations",
+      "reference_cluster": 4,
+      "train_cluster_count": 12865,
+      "fraction_matching_reference": 1.0
+    },
+    "5": {
+      "name": "Family bookings with children",
+      "reference_cluster": 5,
+      "train_cluster_count": 1541,
+      "fraction_matching_reference": 1.0
+    }
+  },
+  "warning": "Labels are descriptions of booking variables; review names if matching fraction is low"
+}
