@@ -1,0 +1,7 @@
+,count
+exact_duplicates_in_train,16747
+rows_with_exact_duplicates_across_splits,26503
+missing_guest_count_train,4
+zero_guests_train,115
+zero_nights_train,230
+negative_guests_or_nights_train,0

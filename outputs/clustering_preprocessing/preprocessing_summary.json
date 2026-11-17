@@ -1,0 +1,42 @@
+{
+  "features": [
+    "LeadTime",
+    "StaysInWeekendNights",
+    "StaysInWeekNights",
+    "Adults",
+    "Children",
+    "MarketSegment",
+    "ReservedRoomType"
+  ],
+  "shapes": {
+    "train": [
+      55548,
+      20
+    ],
+    "validation": [
+      12068,
+      20
+    ],
+    "test": [
+      11714,
+      20
+    ]
+  },
+  "transformed_features": 20,
+  "training_imputation_medians_for_adults_children": [
+    2.0,
+    0.0
+  ],
+  "unweighted_expected_squared_distance": {
+    "numerical": 10.00000000000087,
+    "categorical": 2.0349124927522158
+  },
+  "multipliers": {
+    "numerical": 0.22360679774996922,
+    "categorical": 0.49569225486842605
+  },
+  "weighted_expected_squared_distance": {
+    "numerical": 0.4999999999999999,
+    "categorical": 0.49999999999999994
+  }
+}
