@@ -1,9 +1,0 @@
-MarketSegment,train_count,train_pct,validation_count,validation_pct,validation_minus_train_pp
-Online TA,24539,44.18,6439,53.36,9.18
-Offline TA/TO,13875,24.98,1846,15.3,-9.68
-Groups,10903,19.63,2432,20.15,0.52
-Direct,3667,6.6,861,7.13,0.53
-Corporate,2075,3.74,430,3.56,-0.18
-Complementary,361,0.65,52,0.43,-0.22
-Aviation,126,0.23,8,0.07,-0.16
-Undefined,2,0.0,0,0.0,0.0
