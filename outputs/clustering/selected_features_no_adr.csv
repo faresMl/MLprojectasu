@@ -2,7 +2,6 @@ Feature
 MarketSegment
 ArrivalDateMonth
 CustomerType
-DepositType
 LeadTime
 Meal
 PreviousCancellations
