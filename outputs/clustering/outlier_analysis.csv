@@ -1,0 +1,14 @@
+Feature,IQR,Outlier_pct,P99.9,Max
+LeadTime,136.0,3.245640923925783,622.0,629.0
+StaysInWeekendNights,2.0,0.08835355848464631,5.0,14.0
+StaysInWeekNights,2.0,0.9105825925458447,13.0,34.0
+Adults,0.0,,3.0,4.0
+Children,0.0,,2.0,3.0
+Babies,0.0,,1.0,10.0
+PreviousCancellations,0.0,,4.0,21.0
+PreviousBookingsNotCanceled,0.0,,23.54200000000128,70.0
+ADR,46.8,4.049838619520727,290.00542,5400.0
+RequiredCarParkingSpaces,0.0,,1.0,2.0
+TotalOfSpecialRequests,1.0,2.3566959375394436,4.0,5.0
+TotalNights,2.0,1.5741358481040049,18.0,48.0
+TotalGuests,0.0,,5.0,12.0

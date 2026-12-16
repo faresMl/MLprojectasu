@@ -1,0 +1,13 @@
+Feature
+MarketSegment
+ADR
+ArrivalDateMonth
+CustomerType
+DepositType
+LeadTime
+Meal
+PreviousCancellations
+ReservedRoomType
+TotalGuests
+TotalNights
+TotalOfSpecialRequests
