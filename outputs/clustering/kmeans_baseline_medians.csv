@@ -1,0 +1,4 @@
+Cluster,ADR,LeadTime,PreviousCancellations,TotalGuests,TotalNights,TotalOfSpecialRequests
+0,90.95,50.0,0.0,2.0,2.0,0.0
+1,130.05,68.0,0.0,2.0,3.0,1.0
+2,79.23,292.0,0.0,2.0,2.0,0.0
