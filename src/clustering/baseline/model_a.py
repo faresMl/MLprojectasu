@@ -1,7 +1,8 @@
 # Standard Python library
 from time import perf_counter
 
-# Data analysis libraries
+# Data analysis and model saving libraries
+import joblib
 import numpy as np
 import pandas as pd
 
@@ -13,22 +14,22 @@ from sklearn.metrics import silhouette_score, davies_bouldin_score
 from src.clustering.visualization import plot_clusters
 
 
-def main():
+# ============================================================
+# K-MEANS TRAINING FUNCTION
+# ============================================================
 
-    # Import preprocessed data and original booking information
-    from src.clustering.preprocessing import (
-        X_train, X_val, OUT, df, train, features, num, cat
-    )
+def train_kmeans(X_train, k=3, init="k-means++", n_init=10):
+    """Train the baseline or try different settings during tuning."""
 
-    # 1. Create the baseline K-Means model
+    # 1. Create the K-Means model
     model = KMeans(
-        n_clusters=3,          # Initial number of clusters
-        init="k-means++",      # Improve initial centroid selection
-        n_init=10,             # Try 10 different initializations
-        max_iter=300,          # Maximum iterations per initialization
-        tol=1e-4,              # Convergence tolerance
-        random_state=42,       # Reproducible initialization
-        algorithm="lloyd"      # Standard K-Means algorithm
+        n_clusters=k,      # Three clusters for the baseline
+        init=init,         # Initial centroid selection method
+        n_init=n_init,     # Keep the run with the lowest inertia
+        max_iter=300,      # Maximum iterations per initialization
+        tol=1e-4,          # Convergence tolerance
+        random_state=42,   # Reproducible initialization
+        algorithm="lloyd"  # Standard K-Means algorithm
     )
 
     # 2. Train the model and measure training time
@@ -38,18 +39,52 @@ def main():
 
     training_time = perf_counter() - start_time
 
+    # Return the trained model and its training time
+    return model, training_time
+
+
+# ============================================================
+# BASELINE EXPERIMENT
+# ============================================================
+
+def main():
+
+    # Import preprocessed data and original booking information
+    from src.clustering.preprocessing import (
+        X_train, X_val, ROOT, OUT, df, train, features, num, cat,
+        cap, scaler, encoder
+    )
+
+    # Train the model using the default baseline parameters
+    model, training_time = train_kmeans(X_train)
+
     # 3. Get cluster assignments
     train_labels = model.labels_
+
+    # Assign validation bookings to the learned centroids
     val_labels = model.predict(X_val)
 
+
+    # ========================================================
+    # MODEL EVALUATION
+    # ========================================================
+
     # 4. Evaluate the model on validation data
+
+    # Silhouette Score measures cohesion and separation
     silhouette = silhouette_score(
         X_val, val_labels, metric="euclidean"
     )
 
+    # Davies-Bouldin Index measures cluster similarity
     dbi = davies_bouldin_score(X_val, val_labels)
 
-    # 5. Calculate cluster sizes
+
+    # ========================================================
+    # CLUSTER DISTRIBUTION
+    # ========================================================
+
+    # 5. Calculate the number of bookings in each cluster
     train_counts = np.bincount(
         train_labels, minlength=model.n_clusters
     )
@@ -60,7 +95,13 @@ def main():
 
     # 6. Calculate cluster percentages
     train_percentages = (train_counts / len(train_labels)) * 100
+
     val_percentages = (val_counts / len(val_labels)) * 100
+
+
+    # ========================================================
+    # DISPLAY RESULTS
+    # ========================================================
 
     # 7. Display model results
     print("\nK-Means Baseline Results")
@@ -93,6 +134,11 @@ def main():
     for i in range(model.n_clusters):
         print(f"Cluster {i}: {val_counts[i]} bookings "
               f"({val_percentages[i]:.2f}%)")
+
+
+    # ========================================================
+    # SAVE EXPERIMENTAL RESULTS
+    # ========================================================
 
     # 11. Save baseline parameters and evaluation results
     results = pd.DataFrame([{
@@ -137,15 +183,24 @@ def main():
 
     print("\nK-Means baseline results saved successfully.")
 
-    # 13. Retrieve original unscaled training data for interpretation
+
+    # ========================================================
+    # NUMERICAL CLUSTER PROFILING
+    # ========================================================
+
+    # 13. Retrieve original unscaled training observations
     profile_data = df.loc[train.index, features].copy()
+
+    # Apply the same ADR clipping threshold used during training
+    profile_data["ADR"] = profile_data["ADR"].clip(upper=cap)
 
     # Attach cluster assignments to the original bookings
     profile_data["Cluster"] = train_labels
 
-    # 14. Calculate numerical cluster profiles
+    # 14. Calculate numerical feature averages for each cluster
     cluster_means = profile_data.groupby("Cluster")[num].mean()
 
+    # Calculate medians to reduce sensitivity to extreme values
     cluster_medians = profile_data.groupby("Cluster")[num].median()
 
     # 15. Display numerical cluster profiles
@@ -156,6 +211,7 @@ def main():
     print(cluster_medians.round(2).to_string())
 
     # 16. Save numerical cluster profiles
+    # Keep the index because it contains the cluster identifiers
     cluster_means.to_csv(
         OUT / "kmeans_baseline_means.csv"
     )
@@ -166,7 +222,12 @@ def main():
 
     print("\nNumerical cluster profiles saved successfully.")
 
-    # 17. Calculate categorical cluster profiles
+
+    # ========================================================
+    # CATEGORICAL CLUSTER PROFILING
+    # ========================================================
+
+    # 17. Create an empty list to store categorical profiles
     categorical_results = []
 
     # Loop through each cluster
@@ -210,7 +271,13 @@ def main():
 
     print("\nCategorical cluster profiles saved successfully.")
 
+
+    # ========================================================
+    # PCA VISUALIZATION
+    # ========================================================
+
     # 21. Visualize validation clusters using PCA
+    # PCA is used only for visualization
     plot_clusters(
         X_train,
         X_val,
@@ -219,9 +286,28 @@ def main():
         OUT / "kmeans_baseline_pca.png"
     )
 
+
+    # ========================================================
+    # SAVE TRAINED MODEL AND PREPROCESSING ARTIFACTS
+    # ========================================================
+
+    # Create the artifacts directory if it does not exist
+    artifacts = ROOT / "artifacts"
+    artifacts.mkdir(exist_ok=True)
+
+    # Save the trained model and fitted preprocessing objects
+    joblib.dump({
+        "model": model,
+        "scaler": scaler,
+        "encoder": encoder,
+        "num": num,
+        "cat": cat,
+        "adr_cap": cap
+    }, artifacts / "kmeans_baseline.joblib")
+
     print("\nK-Means baseline completed successfully.")
 
 
-# Run the model only when this file is executed directly
+# Run the baseline only when this module is executed directly
 if __name__ == "__main__":
     main()

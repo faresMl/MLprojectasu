@@ -1,0 +1,2 @@
+Model,Version,Training_Samples,Validation_Samples,Number_of_Features,Clusters,Initialization,N_Init,Max_Iterations,Tolerance,Random_State,Algorithm,Iterations,Training_Inertia,Training_Time_Seconds,Search_Time_Seconds,Validation_Silhouette,Validation_DBI,Minimum_Required,Smallest_Validation_Cluster
+K-Means,Tuned,55459,11608,40,6,k-means++,20,300,0.0001,42,lloyd,24,306109.60067981936,3.6025007999996888,168.45220490000065,0.14266527104103932,1.8145381547311874,233,968
