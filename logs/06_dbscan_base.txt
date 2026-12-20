@@ -1,0 +1,98 @@
+Agent NULL markers found: 8131
+Company NULL markers found: 75641
+Training: 0
+Validation: 0
+Testing: 0
+ADR threshold: 290.00542
+Maximum ADR after treatment: 290.00542
+
+Numerical features: ['ADR', 'LeadTime', 'PreviousCancellations', 'TotalGuests', 'TotalNights', 'TotalOfSpecialRequests']
+
+Mean: ADR                       0.0
+LeadTime                  0.0
+PreviousCancellations     0.0
+TotalGuests              -0.0
+TotalNights               0.0
+TotalOfSpecialRequests    0.0
+dtype: float64
+
+Standard deviation: ADR                       1.0
+LeadTime                  1.0
+PreviousCancellations     1.0
+TotalGuests               1.0
+TotalNights               1.0
+TotalOfSpecialRequests    1.0
+dtype: float64
+
+Categorical features: ['MarketSegment', 'ArrivalDateMonth', 'CustomerType', 'Meal', 'ReservedRoomType']
+Columns after encoding: 34
+Training shape: (55459, 40)
+Validation shape: (11608, 40)
+Testing shape: (12092, 40)
+Preprocessing completed successfully.
+Reducing eps to 2.3629 for memory
+Reducing eps to 2.1266 for memory
+
+Baseline eps = 2.1266, min_samples = 80 (see dbscan_k_distance.png)
+
+DBSCAN Baseline Results
+Model                                        DBSCAN
+Version                                    Baseline
+Training_Samples                              55459
+Validation_Samples                            11608
+Number_of_Features                               40
+Epsilon                                      2.1266
+Min_Samples                                      80
+Metric                                    euclidean
+Core_Points                                   50724
+Training_Time_Seconds                     16.201911
+Training_Clusters                                 3
+Training_Noise_pct                         2.208839
+Training_Smallest_Cluster_pct               0.18392
+Training_Silhouette                         0.19502
+Training_DBI                               1.255226
+Training_Silhouette_Noise_As_Cluster       0.183315
+Validation_Clusters                               2
+Validation_Noise_pct                       2.119228
+Validation_Smallest_Cluster_pct            7.727429
+Validation_Silhouette                      0.229856
+Validation_DBI                             1.436139
+Validation_Silhouette_Noise_As_Cluster     0.219617
+
+Note: Silhouette/DBI exclude noise points. Compare with K-Means/GMM using Silhouette_Noise_As_Cluster and Noise_pct.
+
+Cluster Distribution
+Cluster  Training_Count  Validation_Count  Training_Percentage  Validation_Percentage
+  Noise            1225               246                 2.21                   2.12
+      0           50905             10465                91.79                  90.15
+      1            3227               897                 5.82                   7.73
+      2             102                 0                 0.18                   0.00
+
+Noise bookings (not profiled): 1225 (2.21%)
+
+Cluster Numerical Profile
+         Samples  ADR_mean  LeadTime_mean  PreviousCancellations_mean  TotalGuests_mean  TotalNights_mean  TotalOfSpecialRequests_mean  ADR_median  LeadTime_median  PreviousCancellations_median  TotalGuests_median  TotalNights_median  TotalOfSpecialRequests_median
+Cluster                                                                                                                                                                                                                                                                 
+0          50905    106.99         102.65                         0.0              1.94              2.93                         0.57       100.8             71.0                           0.0                 2.0                 3.0                            0.0
+1           3227     74.54         210.19                         1.0              1.81              2.34                         0.05        65.0            262.0                           1.0                 2.0                 2.0                            0.0
+2            102    170.00         342.51                         1.0              1.92              5.07                         0.00       170.0            342.0                           1.0                 2.0                 6.0                            0.0
+
+Cluster Categorical Profile
+ Cluster          Feature Most_Common_Category  Percentage
+       0    MarketSegment            Online TA       51.74
+       0 ArrivalDateMonth                  May       11.28
+       0     CustomerType            Transient       76.07
+       0             Meal                   BB       77.78
+       0 ReservedRoomType                    A       78.56
+       1    MarketSegment               Groups       62.91
+       1 ArrivalDateMonth            September       19.65
+       1     CustomerType            Transient       49.46
+       1             Meal                   BB       89.12
+       1 ReservedRoomType                    A       99.32
+       2    MarketSegment               Groups      100.00
+       2 ArrivalDateMonth            September      100.00
+       2     CustomerType            Transient      100.00
+       2             Meal                   BB      100.00
+       2 ReservedRoomType                    A      100.00
+
+DBSCAN baseline completed successfully.

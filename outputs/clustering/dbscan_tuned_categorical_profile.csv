@@ -1,0 +1,11 @@
+Cluster,Feature,Most_Common_Category,Percentage
+0,MarketSegment,Online TA,51.930884146951186
+0,ArrivalDateMonth,May,11.337319760814351
+0,CustomerType,Transient,76.07943523388596
+0,Meal,BB,77.82333060016398
+0,ReservedRoomType,A,79.28724276543407
+1,MarketSegment,Groups,66.56706507304116
+1,ArrivalDateMonth,September,20.55112881806109
+1,CustomerType,Transient,49.43559096945551
+1,Meal,BB,91.16865869853918
+1,ReservedRoomType,A,99.867197875166

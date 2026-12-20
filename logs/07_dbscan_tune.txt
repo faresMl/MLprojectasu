@@ -1,0 +1,216 @@
+Agent NULL markers found: 8131
+Company NULL markers found: 75641
+Training: 0
+Validation: 0
+Testing: 0
+ADR threshold: 290.00542
+Maximum ADR after treatment: 290.00542
+
+Numerical features: ['ADR', 'LeadTime', 'PreviousCancellations', 'TotalGuests', 'TotalNights', 'TotalOfSpecialRequests']
+
+Mean: ADR                       0.0
+LeadTime                  0.0
+PreviousCancellations     0.0
+TotalGuests              -0.0
+TotalNights               0.0
+TotalOfSpecialRequests    0.0
+dtype: float64
+
+Standard deviation: ADR                       1.0
+LeadTime                  1.0
+PreviousCancellations     1.0
+TotalGuests               1.0
+TotalNights               1.0
+TotalOfSpecialRequests    1.0
+dtype: float64
+
+Categorical features: ['MarketSegment', 'ArrivalDateMonth', 'CustomerType', 'Meal', 'ReservedRoomType']
+Columns after encoding: 34
+Training shape: (55459, 40)
+Validation shape: (11608, 40)
+Testing shape: (12092, 40)
+Preprocessing completed successfully.
+
+Search grid: 48 configurations
+
+[1/48] eps = 0.5503, min_samples = 10
+Validation: 356 clusters found - scores not computed.
+clusters = 356, noise = 62.3%, silhouette (noise as cluster) = nan, eligible = False
+
+[2/48] eps = 0.9569, min_samples = 10
+Validation: 527 clusters found - scores not computed.
+clusters = 527, noise = 36.2%, silhouette (noise as cluster) = nan, eligible = False
+
+[3/48] eps = 1.3945, min_samples = 10
+Validation: 396 clusters found - scores not computed.
+clusters = 396, noise = 22.0%, silhouette (noise as cluster) = nan, eligible = False
+
+[4/48] eps = 1.5435, min_samples = 10
+clusters = 24, noise = 7.1%, silhouette (noise as cluster) = -0.0261, eligible = False
+
+[5/48] eps = 1.5909, min_samples = 10
+clusters = 14, noise = 4.9%, silhouette (noise as cluster) = 0.0303, eligible = False
+
+[6/48] eps = 1.8662, min_samples = 10
+clusters = 7, noise = 2.2%, silhouette (noise as cluster) = 0.1171, eligible = False
+
+[7/48] eps = 0.7943, min_samples = 20
+Validation: 295 clusters found - scores not computed.
+clusters = 295, noise = 51.4%, silhouette (noise as cluster) = nan, eligible = False
+
+[8/48] eps = 1.3875, min_samples = 20
+Validation: 273 clusters found - scores not computed.
+clusters = 273, noise = 28.7%, silhouette (noise as cluster) = nan, eligible = False
+
+[9/48] eps = 1.4899, min_samples = 20
+clusters = 24, noise = 12.5%, silhouette (noise as cluster) = -0.0920, eligible = False
+
+[10/48] eps = 1.702, min_samples = 20
+clusters = 4, noise = 4.8%, silhouette (noise as cluster) = 0.0952, eligible = False
+
+[11/48] eps = 1.7186, min_samples = 20
+clusters = 3, noise = 4.7%, silhouette (noise as cluster) = 0.1172, eligible = False
+
+[12/48] eps = 2.0388, min_samples = 20
+clusters = 4, noise = 1.7%, silhouette (noise as cluster) = 0.2159, eligible = False
+
+[13/48] eps = 1.397, min_samples = 50
+Validation: 151 clusters found - scores not computed.
+clusters = 151, noise = 43.1%, silhouette (noise as cluster) = nan, eligible = False
+
+[14/48] eps = 1.53, min_samples = 50
+clusters = 13, noise = 15.0%, silhouette (noise as cluster) = 0.0049, eligible = False
+
+[15/48] eps = 1.6711, min_samples = 50
+clusters = 4, noise = 7.7%, silhouette (noise as cluster) = 0.1355, eligible = False
+
+[16/48] eps = 1.9964, min_samples = 50
+clusters = 2, noise = 3.1%, silhouette (noise as cluster) = 0.2183, eligible = False
+
+[17/48] eps = 2.2357, min_samples = 50
+Skipped eps=2.2357: about 1935 neighbours per point (limit 1500).
+
+[18/48] eps = 2.5564, min_samples = 50
+Skipped eps=2.5564: about 4386 neighbours per point (limit 1500).
+
+[19/48] eps = 1.4578, min_samples = 80
+clusters = 9, noise = 29.0%, silhouette (noise as cluster) = -0.0347, eligible = False
+
+[20/48] eps = 1.6111, min_samples = 80
+clusters = 5, noise = 12.2%, silhouette (noise as cluster) = 0.0986, eligible = False
+
+[21/48] eps = 1.8234, min_samples = 80
+clusters = 2, noise = 6.7%, silhouette (noise as cluster) = 0.2040, eligible = False
+
+[22/48] eps = 2.0854, min_samples = 80
+clusters = 2, noise = 2.5%, silhouette (noise as cluster) = 0.2194, eligible = False
+
+[23/48] eps = 2.3808, min_samples = 80
+Skipped eps=2.3808: about 2759 neighbours per point (limit 1500).
+
+[24/48] eps = 2.6254, min_samples = 80
+Skipped eps=2.6254: about 5288 neighbours per point (limit 1500).
+
+[25/48] eps = 1.5017, min_samples = 100
+clusters = 6, noise = 27.4%, silhouette (noise as cluster) = -0.0216, eligible = False
+
+[26/48] eps = 1.6727, min_samples = 100
+clusters = 5, noise = 11.0%, silhouette (noise as cluster) = 0.0981, eligible = False
+
+[27/48] eps = 1.9117, min_samples = 100
+clusters = 2, noise = 6.0%, silhouette (noise as cluster) = 0.2057, eligible = True
+
+[28/48] eps = 2.1306, min_samples = 100
+clusters = 2, noise = 2.3%, silhouette (noise as cluster) = 0.2197, eligible = False
+
+[29/48] eps = 2.4561, min_samples = 100
+Skipped eps=2.4561: about 3314 neighbours per point (limit 1500).
+
+[30/48] eps = 2.6627, min_samples = 100
+Skipped eps=2.6627: about 5822 neighbours per point (limit 1500).
+
+[31/48] eps = 1.5522, min_samples = 150
+clusters = 7, noise = 24.1%, silhouette (noise as cluster) = 0.0059, eligible = False
+
+[32/48] eps = 1.8033, min_samples = 150
+clusters = 4, noise = 10.7%, silhouette (noise as cluster) = 0.0998, eligible = False
+
+[33/48] eps = 2.0164, min_samples = 150
+clusters = 2, noise = 5.5%, silhouette (noise as cluster) = 0.2002, eligible = True
+
+[34/48] eps = 2.2385, min_samples = 150
+Skipped eps=2.2385: about 1950 neighbours per point (limit 1500).
+
+[35/48] eps = 2.5529, min_samples = 150
+Skipped eps=2.5529: about 4339 neighbours per point (limit 1500).
+
+[36/48] eps = 3.1741, min_samples = 150
+Skipped eps=3.1741: about 15129 neighbours per point (limit 1500).
+
+[37/48] eps = 1.6092, min_samples = 200
+clusters = 5, noise = 22.7%, silhouette (noise as cluster) = 0.0081, eligible = False
+
+[38/48] eps = 1.9149, min_samples = 200
+clusters = 4, noise = 9.4%, silhouette (noise as cluster) = 0.1107, eligible = False
+
+[39/48] eps = 2.0763, min_samples = 200
+clusters = 2, noise = 4.4%, silhouette (noise as cluster) = 0.2094, eligible = True
+
+[40/48] eps = 2.3185, min_samples = 200
+Skipped eps=2.3185: about 2405 neighbours per point (limit 1500).
+
+[41/48] eps = 2.6309, min_samples = 200
+Skipped eps=2.6309: about 5374 neighbours per point (limit 1500).
+
+[42/48] eps = 2.9539, min_samples = 200
+Skipped eps=2.9539: about 10432 neighbours per point (limit 1500).
+
+[43/48] eps = 1.6746, min_samples = 250
+clusters = 4, noise = 20.1%, silhouette (noise as cluster) = 0.0104, eligible = False
+
+[44/48] eps = 1.9911, min_samples = 250
+clusters = 4, noise = 9.2%, silhouette (noise as cluster) = 0.1119, eligible = False
+
+[45/48] eps = 2.1203, min_samples = 250
+clusters = 2, noise = 4.8%, silhouette (noise as cluster) = 0.2023, eligible = True
+
+[46/48] eps = 2.3886, min_samples = 250
+Skipped eps=2.3886: about 2812 neighbours per point (limit 1500).
+
+[47/48] eps = 2.699, min_samples = 250
+Skipped eps=2.6990: about 6332 neighbours per point (limit 1500).
+
+[48/48] eps = 3.0294, min_samples = 250
+Skipped eps=3.0294: about 12076 neighbours per point (limit 1500).
+
+Total configurations: 48
+Skipped for memory: 15
+Eligible configurations: 4
+
+Best configuration (Eligible):
+ Search_Version                                   v5
+Number_of_Features                               40
+Epsilon                                      2.0763
+Min_Samples                                     200
+Training_Time_Seconds                     33.945125
+Skipped_Memory                                False
+Eligible                                       True
+Training_Clusters                               2.0
+Training_Noise_pct                         4.406859
+Training_Smallest_Cluster_pct              5.431039
+Training_Silhouette                             NaN
+Training_DBI                                    NaN
+Training_Silhouette_Noise_As_Cluster            NaN
+Validation_Clusters                             2.0
+Validation_Noise_pct                        4.44521
+Validation_Smallest_Cluster_pct             7.00379
+Validation_Silhouette                      0.231387
+Validation_DBI                              1.39767
+Validation_Silhouette_Noise_As_Cluster      0.20944
+
+Top 5 eligible configurations
+ Epsilon  Min_Samples  Validation_Silhouette_Noise_As_Cluster  Validation_DBI  Validation_Noise_pct  Validation_Clusters
+  2.0763          200                                  0.2094          1.3977                4.4452                  2.0
+  1.9117          100                                  0.2057          1.3718                5.9959                  2.0
+  2.1203          250                                  0.2023          1.4038                4.7640                  2.0
+  2.0164          150                                  0.2002          1.3933                5.5307                  2.0
