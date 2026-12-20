@@ -1,0 +1,18 @@
+# ADR Regression - CSE382 Machine Learning Project
+# Python version: 3.11.9
+
+# Data manipulation and numerical computing
+numpy==2.4.6
+pandas==3.1.1
+scipy==1.17.1
+
+# Machine learning
+scikit-learn==1.9.1
+xgboost==3.2.0
+
+# Data visualization
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# Model serialization and pipeline caching
+joblib==1.6.0
