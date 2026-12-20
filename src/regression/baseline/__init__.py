@@ -1,0 +1,1 @@
+"""Untuned (baseline) ADR regression models A, B, C."""
