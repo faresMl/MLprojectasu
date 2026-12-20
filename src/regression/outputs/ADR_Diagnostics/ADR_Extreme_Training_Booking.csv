@@ -1,0 +1,32 @@
+Feature,Value
+IsCanceled,1
+LeadTime,35
+ArrivalDateYear,2016
+ArrivalDateMonth,March
+ArrivalDateWeekNumber,13
+ArrivalDateDayOfMonth,25
+StaysInWeekendNights,0
+StaysInWeekNights,1
+Adults,2
+Children,0.0
+Babies,0
+Meal,BB       
+Country,PRT
+MarketSegment,Offline TA/TO
+DistributionChannel,TA/TO
+IsRepeatedGuest,0
+PreviousCancellations,0
+PreviousBookingsNotCanceled,0
+ReservedRoomType,A               
+AssignedRoomType,A               
+BookingChanges,1
+DepositType,Non Refund     
+Agent,12
+Company,
+DaysInWaitingList,0
+CustomerType,Transient
+ADR,5400.0
+RequiredCarParkingSpaces,0
+TotalOfSpecialRequests,0
+ReservationStatus,Canceled
+ReservationStatusDate,2016-02-19

@@ -1,0 +1,51 @@
+{
+    "model": "decision_tree",
+    "random_state": 42,
+    "cv_folds": 5,
+    "scoring": "neg_root_mean_squared_error",
+    "search_method": "GridSearchCV",
+    "search_space": {
+        "model__max_depth": [
+            5,
+            10,
+            15,
+            20,
+            30,
+            null
+        ],
+        "model__min_samples_split": [
+            2,
+            5,
+            10,
+            20
+        ],
+        "model__min_samples_leaf": [
+            1,
+            2,
+            5,
+            10
+        ],
+        "model__max_features": [
+            null,
+            0.5,
+            "sqrt"
+        ]
+    },
+    "randomized_trials": null,
+    "best_hyperparameters": {
+        "max_depth": null,
+        "max_features": null,
+        "min_samples_leaf": 5,
+        "min_samples_split": 20
+    },
+    "best_cv_rmse": 19.554872044406476,
+    "baseline_fold_rmse": [
+        22.081302378471342,
+        24.114872472820313,
+        22.331655529018484,
+        21.511206280517072,
+        21.67711961774346
+    ],
+    "excluded_training_row": 8455,
+    "prediction_clipping": false
+}

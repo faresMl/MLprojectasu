@@ -1,0 +1,65 @@
+{
+    "model": "random_forest",
+    "random_state": 42,
+    "cv_folds": 5,
+    "scoring": "neg_root_mean_squared_error",
+    "search_method": "RandomizedSearchCV",
+    "search_space": {
+        "model__n_estimators": [
+            50,
+            100,
+            200,
+            300
+        ],
+        "model__max_depth": [
+            10,
+            15,
+            20,
+            30,
+            null
+        ],
+        "model__min_samples_split": [
+            2,
+            5,
+            10,
+            20
+        ],
+        "model__min_samples_leaf": [
+            1,
+            2,
+            5,
+            10
+        ],
+        "model__max_features": [
+            1.0,
+            0.7,
+            0.5,
+            "sqrt"
+        ],
+        "model__max_samples": [
+            null,
+            0.7,
+            0.9
+        ]
+    },
+    "randomized_trials": 30,
+    "best_hyperparameters": {
+        "n_estimators": 50,
+        "min_samples_split": 5,
+        "min_samples_leaf": 2,
+        "max_samples": null,
+        "max_features": 1.0,
+        "max_depth": null
+    },
+    "best_cv_rmse": 16.7409442377767,
+    "baseline_fold_rmse": [
+        17.019949156415485,
+        19.27357072407775,
+        16.697406872992147,
+        16.052653283903133,
+        16.095609742369838
+    ],
+    "excluded_training_row": 8455,
+    "prediction_clipping": false,
+    "pipeline_caching": true
+}

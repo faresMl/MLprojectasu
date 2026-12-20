@@ -1,0 +1,45 @@
+{
+    "model": "XGBoostRegressor",
+    "experiment": "Second focused hyperparameter search",
+    "objective": "reg:tweedie",
+    "tweedie_variance_power": 1.5,
+    "random_state": 42,
+    "cv_method": "GroupKFold",
+    "cv_folds": 3,
+    "search_method": "GridSearchCV",
+    "optimization_metric": "RMSE",
+    "search_space": {
+        "model__n_estimators": [
+            300,
+            500,
+            700
+        ],
+        "model__learning_rate": [
+            0.1,
+            0.2
+        ],
+        "model__max_depth": [
+            6,
+            8
+        ]
+    },
+    "configurations_tested": 12,
+    "previous_best_hyperparameters": {
+        "n_estimators": 300,
+        "learning_rate": 0.1,
+        "max_depth": 6
+    },
+    "best_hyperparameters": {
+        "learning_rate": 0.2,
+        "max_depth": 6,
+        "n_estimators": 500
+    },
+    "previous_cv_rmse": 16.819394522278085,
+    "previous_repeated_cv_rmse": 16.819394522278085,
+    "previous_cv_reproduced": true,
+    "best_cv_rmse": 16.34261999704229,
+    "excluded_training_row": 8455,
+    "prediction_clipping": false,
+    "pipeline_caching": true,
+    "test_set_evaluated": false
+}

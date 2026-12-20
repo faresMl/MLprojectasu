@@ -1,0 +1,20 @@
+Feature,Training_Value,Validation_Value,Used_In_Model,Match
+LeadTime,35,0,True,False
+ArrivalDateYear,2016,2015,True,False
+ArrivalDateMonth,March,November,True,False
+ArrivalDateDayOfMonth,25,28,True,False
+StaysInWeekendNights,0,2,True,False
+StaysInWeekNights,1,1,True,True
+Adults,2,2,True,True
+Children,0.0,0.0,True,True
+Babies,0,0,True,True
+Meal,BB       ,BB       ,True,True
+Country,PRT,FRA,True,False
+MarketSegment,Offline TA/TO,Offline TA/TO,True,True
+DistributionChannel,TA/TO,TA/TO,True,True
+IsRepeatedGuest,0,1,True,False
+PreviousCancellations,0,0,True,True
+PreviousBookingsNotCanceled,0,0,True,True
+ReservedRoomType,A               ,A               ,True,True
+Agent,12,12,True,True
+CustomerType,Transient,Transient,True,True

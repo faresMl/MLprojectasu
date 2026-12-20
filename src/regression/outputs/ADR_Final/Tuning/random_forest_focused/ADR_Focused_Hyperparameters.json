@@ -1,0 +1,44 @@
+{
+    "model": "RandomForestRegressor",
+    "experiment": "Focused number-of-trees tuning",
+    "exploratory_experiment": true,
+    "search_method": "GridSearchCV",
+    "search_space": {
+        "model__n_estimators": [
+            100,
+            150,
+            200
+        ]
+    },
+    "cross_validation": "GroupKFold",
+    "cv_folds": 3,
+    "optimization_metric": "RMSE",
+    "random_state": 42,
+    "best_n_estimators": 200,
+    "baseline_cv_rmse": 17.697451700267823,
+    "best_cv_rmse": 17.636127404554863,
+    "pipeline_caching": true,
+    "excluded_training_row": 8455,
+    "prediction_clipping": false,
+    "test_set_evaluated": false,
+    "effective_model_parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "criterion": "squared_error",
+        "max_depth": null,
+        "max_features": 1.0,
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": -1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+    }
+}

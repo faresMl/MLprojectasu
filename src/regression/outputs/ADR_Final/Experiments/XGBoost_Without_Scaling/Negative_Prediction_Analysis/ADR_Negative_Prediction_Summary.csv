@@ -1,0 +1,2 @@
+Validation_Bookings,Negative_Predictions,Negative_With_Zero_ADR,Negative_With_Positive_ADR,Training_Zero_ADR_Bookings,Validation_Zero_ADR_Bookings,Zero_ADR_Negative_Rate,Positive_ADR_Negative_Rate,Negative_Error_Contribution,Zero_ADR_Error_Contribution
+11934,46,45,1,857,165,27.27272727272727,0.00849689863199932,0.45999131327050785,9.213334530851181

@@ -1,0 +1,38 @@
+{
+    "model": "XGBoostRegressor",
+    "objective": "reg:tweedie",
+    "tweedie_variance_power": 1.5,
+    "random_state": 42,
+    "cv_method": "GroupKFold",
+    "cv_folds": 3,
+    "search_method": "GridSearchCV",
+    "optimization_metric": "RMSE",
+    "scoring": "neg_root_mean_squared_error",
+    "search_space": {
+        "model__n_estimators": [
+            100,
+            200,
+            300
+        ],
+        "model__learning_rate": [
+            0.1,
+            0.3
+        ],
+        "model__max_depth": [
+            4,
+            6
+        ]
+    },
+    "configurations_tested": 12,
+    "best_hyperparameters": {
+        "learning_rate": 0.1,
+        "max_depth": 6,
+        "n_estimators": 300
+    },
+    "baseline_cv_rmse": 17.008609155017627,
+    "best_cv_rmse": 16.819394522278085,
+    "excluded_training_row": 8455,
+    "prediction_clipping": false,
+    "pipeline_caching": true,
+    "test_set_evaluated": false
+}

@@ -1,0 +1,2 @@
+Model,Training_Time_Seconds,Train_MAE,Train_MSE,Train_RMSE,Train_R2,Train_Negative_Predictions,Train_Minimum_Prediction,Train_Maximum_Prediction,Validation_MAE,Validation_MSE,Validation_RMSE,Validation_R2,Validation_Negative_Predictions,Validation_Minimum_Prediction,Validation_Maximum_Prediction
+xgboost_without_scaling,2.3437522999593057,8.334742983556037,180.20125150422368,13.423905970477582,0.8834720113930827,270,-44.25663757324219,369.8877868652344,10.68548277344102,322.73216823652353,17.964747931338295,0.7961798514466756,46,-71.84062957763672,321.6850891113281

@@ -1,0 +1,44 @@
+Validation_Check,Passed
+Original dataset contains 79330 rows,True
+Training contains 55423 rows,True
+Validation contains 11934 rows,True
+Test contains 11972 rows,True
+Original split assignments preserved,True
+Only row 8455 excluded,True
+Excluded row belongs to training,True
+Excluded row has ADR 5400,True
+Maximum training ADR is 510,True
+Original feature count is 19,True
+Processed feature count is 390,True
+Identical columns across all datasets,True
+Preprocessor expects 19 input features,True
+Preprocessor input feature names match,True
+train: correct row indices and order,True
+train: unique row identifiers,True
+train: all features are numerical,True
+train: no missing values,True
+train: no infinite values,True
+train: original ADR values preserved,True
+train: transformed dimensions match,True
+train: saved features match preprocessor output,True
+validation: correct row indices and order,True
+validation: unique row identifiers,True
+validation: all features are numerical,True
+validation: no missing values,True
+validation: no infinite values,True
+validation: original ADR values preserved,True
+validation: transformed dimensions match,True
+validation: saved features match preprocessor output,True
+test: correct row indices and order,True
+test: unique row identifiers,True
+test: all features are numerical,True
+test: no missing values,True
+test: no infinite values,True
+test: original ADR values preserved,True
+test: transformed dimensions match,True
+test: saved features match preprocessor output,True
+No training-validation row overlap,True
+No training-test row overlap,True
+No validation-test row overlap,True
+No duplicate group overlap between splits,True
+All original rows retained except row 8455,True

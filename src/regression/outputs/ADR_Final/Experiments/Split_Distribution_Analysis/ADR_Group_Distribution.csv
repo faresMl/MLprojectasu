@@ -1,0 +1,7 @@
+,Training,Validation
+Total_Rows,55423.0,11934.0
+Unique_Groups,37398.0,8014.0
+Zero_ADR_Rows,857.0,165.0
+Zero_ADR_Unique_Groups,748.0,158.0
+Zero_ADR_Group_Percentage,2.000106957591315,1.9715497878712254
+Zero_ADR_Rows_Per_Group,1.1457219251336899,1.0443037974683544

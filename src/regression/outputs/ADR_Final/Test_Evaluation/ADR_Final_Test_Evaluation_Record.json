@@ -1,0 +1,22 @@
+{
+    "Selected_Model": "XGBoost",
+    "Configuration": "Tuned",
+    "Feature_Representation": "Without PCA",
+    "Selection_Metric": "Validation_RMSE",
+    "Selected_Before_Test": true,
+    "Models_Evaluated": 6,
+    "Test_Rows": 11972,
+    "Test_MAE": 9.429878159849261,
+    "Test_MSE": 255.74126055589522,
+    "Test_RMSE": 15.99191234830579,
+    "Test_R2": 0.8315601995525521,
+    "Test_Negative_Predictions": 0,
+    "Pipeline_Path": "outputs/ADR_Final/Tuning/xgboost_extended/ADR_Extended_Pipeline.joblib",
+    "Test_Set_Evaluated": true,
+    "Final_Test_Evaluation_Pending": false,
+    "Models_Retrained": false,
+    "Hyperparameters_Changed": false,
+    "Test_Rows_Removed": 0,
+    "Prediction_Clipping_Used": false,
+    "Model_Reselected_Using_Test": false
+}

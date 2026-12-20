@@ -1,0 +1,4 @@
+Target_Variance_Percent,Original_Features,Required_Components,Retained_Variance_Percent,Removed_Dimensions,Dimensionality_Reduction_Percent
+90.0,390,18,90.05893519375132,372,95.38461538461539
+95.0,390,28,95.03345664245751,362,92.82051282051282
+99.0,390,80,99.00858128748241,310,79.48717948717949
