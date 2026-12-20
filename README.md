@@ -6,9 +6,9 @@ loading saved pipelines for inference.
 
 | | |
 |---|---|
-| **GitHub repository** | `<add repository URL>` |
-| **Submitted commit SHA** | `<add commit SHA>` |
-| **Team** | `<names / IDs / GitHub accounts>` |
+| **GitHub repository** | [MLprojectasu](https://github.com/faresMl/MLprojectasu) |
+| **Tested code commit SHA** | `e8969b6b9efb4e9090c9759fffd3c3d1d36fab24` |
+| **Team** | See final project report for team members and IDs |
 | Dataset | H2.csv — 79,330 bookings × 31 source variables (`data/raw/H2.csv`) |
 | Report | [`reports/Project_Report.md`](reports/Project_Report.md) (includes the Leakage Audit) |
 | Python | 3.11 |
