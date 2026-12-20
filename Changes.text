@@ -1,0 +1,128 @@
+CHANGES - MLprojectasu_submission  (team's requested structure, ready for submission)
+Date: 2026-12-19
+=====================================================================
+This folder is a NEW COPY. The original "MLprojectasu" folder is untouched (backup).
+
+RULE FOLLOWED: none of the team's existing code was edited. Every team .py file is
+byte-identical to the original. Missing pieces were ADDED as new files that call the
+team's functions (wrappers), and empty files were filled.
+
+
+=====================================================================
+A) WHERE EVERYTHING CAME FROM  (moved/copied, content unchanged)
+=====================================================================
+New location                  <- Original location in MLprojectasu
+data/raw/H2.csv               <- data/raw/H2.csv
+src/common/                   <- src/common/
+src/classification/           <- src/classification/
+src/dimensionality/           <- src/dimensionality/
+src/regression/               <- src/ADR_Submission_20261219_012052/  (all team files kept, unchanged:
+                                 adr_preprocessing.py, train_adr_baselines.py, tune_adr_models.py,
+                                 common_preprocessing.py, README_ADR.md, requirements_adr.txt,
+                                 data/, outputs/)
+src/clustering/               <- src/Baseline and Tunned and preprocessing and feature analysis/
+outputs/classification|clustering|dimensionality <- outputs/...
+artifacts/                    <- current, loadable models only
+app/                          <- app/ (GUI, improved - see E)
+reports/clustering_kmeans_review_notes.md <- old root README.md (K-Means review notes)
+
+
+=====================================================================
+B) REGRESSION ORGANISED INTO THE REQUIRED STRUCTURE  (all NEW files)
+=====================================================================
+src/regression/__init__.py         makes it a package; puts the folder on sys.path (the team's
+                                   ADR files import each other by top-level name)
+src/regression/preprocessing.py    entry point: features, EXCLUDED_FEATURES with reasons (copied
+                                   from README_ADR.md), frozen split loader, preprocessor
+                                   (re-exported from adr_preprocessing.py)
+src/regression/baseline/__init__.py
+src/regression/baseline/models.py  Models A, B, C baseline (Decision Tree, Random Forest, XGBoost)
+                                   -> artifacts/regression/ADR_<model>_Baseline_Pipeline.joblib
+src/regression/tuned/__init__.py
+src/regression/tuned/models_tuned.py  Models A, B, C tuned with the team's APPROVED_PARAMETERS;
+                                   --show prints the search spaces; --search re-runs the team's
+                                   original search through tune_adr_models.py
+src/regression/evaluation.py       EVALUATION: MAE, MSE, RMSE, R2 of all 6 saved pipelines on
+                                   validation and test, baseline-vs-tuned table, selected model,
+                                   figures -> outputs/regression/. Checks every test number against
+                                   the team's one-time test results: all 6 MATCH.
+src/regression/README.md           files, models, tuning, results, commands
+app/build_adr_artifacts.py         now a 30-line shortcut that calls baseline/models.py and
+                                   tuned/models_tuned.py (used by the GUI button)
+
+
+=====================================================================
+C) OTHER MISSING REQUIREMENTS COMPLETED
+=====================================================================
+src/clustering/evaluation.py       WAS EMPTY. Now: unified evaluation of all 6 clustering models
+                                   with one protocol (team's evaluate() + predict_dbscan()):
+                                   Silhouette, Davies-Bouldin, Calinski-Harabasz, noise %, cluster
+                                   sizes on validation + test; baseline-vs-tuned table; cluster
+                                   interpretation (cancel rate computed AFTER clustering, never an
+                                   input); metric + PCA figures -> outputs/clustering/clustering_*
+src/common/eda.py                  NEW. Saved EDA (spec section 6 asks for plots + summary
+                                   statistics; the team scripts only print): overview, per-column
+                                   summary, skewness, missing values, ADR, skewed variables,
+                                   cancellation rates, correlation heatmap -> outputs/eda/
+main.py                            NEW. CLI from spec section 14: analyze, train, tune, evaluate,
+                                   cluster, reduce, predict, app, test. Every command runs the
+                                   modules in src/.
+                                   outputs/classification/classification_model_comparison.csv is
+                                   written by "python main.py evaluate --task classification"
+reports/Project_Report.md          NEW. Full report draft (20% of the grade): preprocessing, all
+                                   experiments, baseline vs tuned, tuning, PCA/LDA, clustering
+                                   interpretation, model selection, dedicated LEAKAGE AUDIT,
+                                   application, reproducibility. All numbers come from outputs/.
+                                   >>> fill in: team names, GitHub, contributions (section 11) <<<
+tests/test_project.py              3 more tests (regression package, evaluation matches team test
+                                   results, clustering evaluation) -> 12 tests, all pass
+Classification figures             baseline models + tuned Logistic had no confusion-matrix /
+                                   ROC / PR figures (earlier runs skipped plots). Re-ran the team's
+                                   scripts unchanged with plots on; validation scores identical.
+README.md, app/README.md, src/README.md, src/common/README.md, src/clustering/README.md
+                                   updated for the new structure, CLI, evaluation and EDA.
+
+Earlier in this folder (already reported): 6 empty READMEs filled (data, src, common,
+classification, clustering, dimensionality), .streamlit/config.toml, run_app.bat,
+.gitignore lines for models and tuning caches.
+
+
+=====================================================================
+D) REMOVED (unnecessary)
+=====================================================================
+- outputs/clustering/dbscan_previous_20261218_184423.csv   old DBSCAN searches on an older data
+- outputs/clustering/dbscan_tuning_results_v1.csv          version; no code reads them
+- CSE382_Project_Description_Milestones.pdf                the assignment itself, not a deliverable
+- every __pycache__ folder, the zips inside clustering, .gitkeep in folders that now have files
+- (never copied) broken .venv, stale old-regression models, 308 MB tuning cache
+
+
+=====================================================================
+E) GUI
+=====================================================================
+- New look: header banner, styled cards and result boxes, theme, sidebar model status.
+- Regression: random TEST booking -> predicted vs actual ADR; chart of all 6 models;
+  NEW evaluation section (tables + figures from src/regression/evaluation.py).
+- Classification: random TEST booking -> predicted vs actual outcome; LOW/MEDIUM/HIGH risk badge;
+  "Fill ADR with the regression model's prediction".
+- Clustering: NEW unified evaluation, baseline-vs-tuned, cluster interpretation, PCA figure.
+- Home: saved EDA figures and tables.
+- Buttons to run every evaluation.
+
+
+=====================================================================
+F) VERIFIED
+=====================================================================
+- python main.py test                         -> 12/12 OK
+- python main.py evaluate --task all          -> regression, classification, clustering tables
+- python main.py predict --task regression / classification -> works on real test bookings
+- All 6 GUI pages load with no errors and no missing result files; predictions work.
+
+
+=====================================================================
+G) BEFORE SUBMITTING (team)
+=====================================================================
+1. README.md: GitHub URL, commit SHA, team names.  reports/Project_Report.md: section 11.
+2. Push to GitHub from each member's own account.
+3. ZIP without venv/, artifacts/ and __pycache__ folders. Keep artifacts/ and venv/ on the demo laptop.
+4. Run:  double-click run_app.bat   or   venv\Scripts\python.exe main.py app

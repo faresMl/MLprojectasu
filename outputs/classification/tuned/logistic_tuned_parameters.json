@@ -1,0 +1,34 @@
+{
+  "features": [
+    "LeadTime",
+    "ArrivalDateYear",
+    "ArrivalDateWeekNumber",
+    "ArrivalDateDayOfMonth",
+    "StaysInWeekendNights",
+    "StaysInWeekNights",
+    "Adults",
+    "Children",
+    "Babies",
+    "IsRepeatedGuest",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled",
+    "ADR",
+    "ArrivalDateMonth",
+    "Meal",
+    "Country",
+    "MarketSegment",
+    "DistributionChannel",
+    "ReservedRoomType",
+    "DepositType",
+    "Agent"
+  ],
+  "parameters": {
+    "classifier__C": 0.1,
+    "classifier__class_weight": "balanced"
+  },
+  "cv_fold_f1": [
+    0.7119315480906354,
+    0.720516209282438,
+    0.7225676095741373
+  ]
+}

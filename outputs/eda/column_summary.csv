@@ -1,0 +1,32 @@
+Column,Dtype,Missing,Missing_pct,Unique,Min,Max,Most_frequent
+IsCanceled,int64,0,0.0,2,0,1,0
+LeadTime,int64,0,0.0,453,0,629,0
+ArrivalDateYear,int64,0,0.0,3,2015,2017,2016
+ArrivalDateMonth,str,0,0.0,12,,,August
+ArrivalDateWeekNumber,int64,0,0.0,53,1,53,33
+ArrivalDateDayOfMonth,int64,0,0.0,31,1,31,17
+StaysInWeekendNights,int64,0,0.0,14,0,16,0
+StaysInWeekNights,int64,0,0.0,29,0,41,2
+Adults,int64,0,0.0,5,0,4,2
+Children,float64,4,0.01,4,0.0,3.0,0.0
+Babies,int64,0,0.0,5,0,10,0
+Meal,str,0,0.0,4,,,BB       
+Country,str,24,0.03,166,,,PRT
+MarketSegment,str,0,0.0,8,,,Online TA
+DistributionChannel,str,0,0.0,5,,,TA/TO
+IsRepeatedGuest,int64,0,0.0,2,0,1,0
+PreviousCancellations,int64,0,0.0,10,0,21,0
+PreviousBookingsNotCanceled,int64,0,0.0,73,0,72,0
+ReservedRoomType,str,0,0.0,8,,,A               
+AssignedRoomType,str,0,0.0,9,,,A               
+BookingChanges,int64,0,0.0,21,0,21,0
+DepositType,str,0,0.0,3,,,No Deposit     
+Agent,string,8131,10.25,223,,,9
+Company,string,75641,95.35,207,,,40
+DaysInWaitingList,int64,0,0.0,115,0,391,0
+CustomerType,str,0,0.0,4,,,Transient
+ADR,float64,0,0.0,5405,0.0,5400.0,62.0
+RequiredCarParkingSpaces,int64,0,0.0,4,0,3,0
+TotalOfSpecialRequests,int64,0,0.0,6,0,5,0
+ReservationStatus,str,0,0.0,3,,,Check-Out
+ReservationStatusDate,str,0,0.0,864,,,2015-10-21

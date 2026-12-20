@@ -1,2 +1,2 @@
 Model,Version,Training_Samples,Validation_Samples,Number_of_Features,Clusters,Initialization,N_Init,Max_Iterations,Tolerance,Random_State,Algorithm,Iterations,Training_Inertia,Training_Time_Seconds,Validation_Silhouette,Validation_DBI
-K-Means,Baseline,55459,11608,40,3,k-means++,10,300,0.0001,42,lloyd,17,375859.15482778614,0.5248599999977159,0.13872707711069224,2.11521027648629
+K-Means,Baseline,55459,11608,43,3,k-means++,10,300,0.0001,42,lloyd,17,387246.9330592174,0.4526334999827668,0.1390455883078555,2.1117336048649453

@@ -1,11 +1,19 @@
 Cluster,Feature,Most_Common_Category,Percentage
-0,MarketSegment,Online TA,55.578261349828786
-0,ArrivalDateMonth,August,16.447586435435767
-0,CustomerType,Transient,76.63205567215287
-0,Meal,BB,81.66905998011708
-0,ReservedRoomType,A,60.764387495857726
-1,MarketSegment,Online TA,45.36717265012181
-1,ArrivalDateMonth,May,12.036516477926806
-1,CustomerType,Transient,73.44523866891548
-1,Meal,BB,77.00318582175461
-1,ReservedRoomType,A,87.93671191068991
+0,MarketSegment,Groups,48.485568357287086
+0,ArrivalDateMonth,September,16.629053331749613
+0,CustomerType,Transient,57.54840242309063
+0,DepositType,No Deposit,50.61171160470364
+0,Meal,BB,83.169022449222
+0,ReservedRoomType,A,93.1345765530348
+1,MarketSegment,Online TA,85.40607482727154
+1,ArrivalDateMonth,August,17.038195802372574
+1,CustomerType,Transient,90.6140007821666
+1,DepositType,No Deposit,99.7914222396037
+1,Meal,BB,80.12645026724026
+1,ReservedRoomType,A,47.84904184591318
+2,MarketSegment,Online TA,40.81014575052054
+2,ArrivalDateMonth,May,10.972301091551518
+2,CustomerType,Transient,71.17799230235346
+2,DepositType,No Deposit,85.45649567796076
+2,Meal,BB,76.519023282226
+2,ReservedRoomType,A,90.43788251624709

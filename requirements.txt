@@ -1,0 +1,22 @@
+# CSE382 - H2 City Hotel end-to-end ML project
+# Python 3.11.9 (same pinned versions used to create the saved artifacts)
+
+# Data manipulation and numerical computing
+numpy==2.4.6
+pandas==3.1.1
+scipy==1.17.1
+
+# Machine learning
+scikit-learn==1.9.1
+xgboost==3.2.0
+threadpoolctl==3.8.0
+
+# Visualization
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# Model serialization
+joblib==1.6.0
+
+# GUI (web application)
+streamlit==1.68.0

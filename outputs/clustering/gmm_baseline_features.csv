@@ -28,6 +28,9 @@ CustomerType_Contract,OneHotEncoder
 CustomerType_Group,OneHotEncoder
 CustomerType_Transient,OneHotEncoder
 CustomerType_Transient-Party,OneHotEncoder
+DepositType_No Deposit,OneHotEncoder
+DepositType_Non Refund,OneHotEncoder
+DepositType_Refundable,OneHotEncoder
 Meal_BB,OneHotEncoder
 Meal_FB,OneHotEncoder
 Meal_HB,OneHotEncoder

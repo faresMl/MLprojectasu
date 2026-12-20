@@ -3,6 +3,7 @@ MarketSegment
 ADR
 ArrivalDateMonth
 CustomerType
+DepositType
 LeadTime
 Meal
 PreviousCancellations

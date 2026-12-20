@@ -1,0 +1,18 @@
+{
+  "rows": 79330,
+  "columns": 31,
+  "exact_duplicate_rows": 25902,
+  "cancellation_rate_pct": 41.73,
+  "adr_mean": 105.3,
+  "adr_median": 99.9,
+  "adr_max": 5400.0,
+  "adr_zero_rows": 1208,
+  "arrival_range": "2015-2017",
+  "data_quality_flags": {
+    "zero_guests": 167,
+    "missing_guest_count": 4,
+    "zero_adr": 1208,
+    "adr_above_500": 2,
+    "in_duplicate_group": 31748
+  }
+}

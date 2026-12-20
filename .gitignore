@@ -218,3 +218,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- CSE382 project ----
+# Trained models / fitted pipelines are regenerated locally (not submitted)
+artifacts/**/*.joblib
+# Joblib pipeline caches created during tuning
+**/_pipeline_cache/
+**/_Pipeline_Cache/

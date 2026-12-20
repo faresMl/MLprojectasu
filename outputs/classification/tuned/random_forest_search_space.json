@@ -1,0 +1,14 @@
+{
+  "classifier__n_estimators": [
+    100,
+    200
+  ],
+  "classifier__max_depth": [
+    12,
+    null
+  ],
+  "classifier__min_samples_leaf": [
+    1,
+    5
+  ]
+}

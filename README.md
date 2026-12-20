@@ -1,113 +1,120 @@
-# Clustering evaluation and K-Means review corrections
+# CSE382 — City Hotel (H2) Booking Demand: End-to-End Machine Learning
 
-These are ordinary Python project files designed to be copied into the existing
-`MLprojectasu` repository. They do **not** replace or modify the existing EDA,
-preprocessing, baseline, k-search, or sensitivity scripts.
+Regression of **ADR**, classification of **IsCanceled**, unsupervised **clustering** of bookings,
+**PCA/LDA**, hyperparameter tuning, model comparison, a **Streamlit GUI** and a **CLI** (`main.py`), all
+loading saved pipelines for inference.
 
-## What was corrected
+| | |
+|---|---|
+| **GitHub repository** | `<add repository URL>` |
+| **Submitted commit SHA** | `<add commit SHA>` |
+| **Team** | `<names / IDs / GitHub accounts>` |
+| Dataset | H2.csv — 79,330 bookings × 31 source variables (`data/raw/H2.csv`) |
+| Report | [`reports/Project_Report.md`](reports/Project_Report.md) (includes the Leakage Audit) |
+| Python | 3.11 |
 
-1. `clustering_evaluation.py`: shared score functions, exact chunked Silhouette,
-   same-row ARI checks, and fixed evaluation-cohort metadata.
-2. `prepare_clustering_cohorts.py`: freeze and hash 10,000-row common training
-   cohort, unique transformed training profiles, and 2,000 validation sample.
-3. `clustering_kmeans_review.py`: document selection criteria **before the new
-   init/n_init search**, compare `k = 4, 6, 8` with `init = {k-means++, random}`
-   and `n_init = {1,10,20}`; calculate seed stability on identical validation
-   rows, save the selected K-Means-only candidate and linked `cluster_names.json`.
-4. Calculate exact Silhouette on the **full 12,068-row validation set** for
-   original `k=3` and selected `k=6`, plus the frozen 10,000-row training cohort.
-   Full Silhouette is computed in distance batches to control memory.
-5. Generate `kmeans_baseline_vs_tuned.csv`, with all metrics labeled as
-   selection-set or training-cohort results. The test partition is never used.
-6. When an earlier 30/70 model is available, evaluate its labels on all
-   validation rows in the same original 50/50 geometry for fair comparison.
-7. Automated tests confirm Silhouette agrees with scikit-learn, including
-   duplicated records and singleton clusters.
+Column names in the code are the original source labels (`IsCanceled`, `LeadTime`, `ADR`, …); no renaming is applied.
 
-**Critical honesty rule:** The original k-search and weighting experiments
-occurred before this documented additional selection criterion. Do not claim
-that our earlier decisions were preregistered. This new protocol is frozen
-**only before the additional init/n_init experiments**.
+---
 
-## Before running
-
-Existing project inputs:
-
-- `outputs/clustering_preprocessing/core_7features_50_50.npz`
-- `outputs/clustering_kmeans/k_search/models/kmeans_k3.joblib`
-- `outputs/clustering_kmeans/k_search/models/kmeans_k6.joblib`
-- `clustering_preprocessing.py` (already used to produce matrices)
-
-Use the same virtual environment that generated the original models.
-Required libraries: numpy, pandas, scipy, scikit-learn, joblib.
-
-## PowerShell commands from your project root
-
-Copy all Python files to the root, and the two tests into your `tests/` folder.
+## 1. Setup (Windows PowerShell, from this folder)
 
 ```powershell
-python -m py_compile clustering_evaluation.py prepare_clustering_cohorts.py clustering_kmeans_review.py
-python -m unittest discover -s tests -v
-python prepare_clustering_cohorts.py
-python clustering_kmeans_review.py --stage tune
-python clustering_kmeans_review.py --stage evaluate
+py -3.11 -m venv venv
+venv\Scripts\activate
+python -m pip install -r requirements.txt
 ```
 
-The frozen cohort command is safe to rerun: it compares hashes and refuses to
-silently replace the saved cohort if the underlying matrices changed.
+## 2. Run the application
 
-**No need to redo existing EDA or preprocessing**. **Do not run GMM or final
-TEST evaluation at this step**.
+```powershell
+python main.py app                # or: python -m streamlit run app\streamlit_app.py
+```
 
-## New output locations
+Or double-click **`run_app.bat`** (creates `venv` and installs the requirements on the first run).
+The GUI opens at http://localhost:8501.
 
-`outputs/clustering_evaluation/`:
+| Page | What you can do |
+|---|---|
+| Home | Dataset overview, data quality, EDA figures, leakage policy, artifact status |
+| 1 Regression | Predict ADR (all 6 saved models compared), load a real **test** booking and compare with its true ADR, evaluation tables/figures, tuning search spaces, rebuild models |
+| 2 Classification | Cancellation probability + risk level + adjustable threshold, real **test** booking vs true outcome, ADR filled from the regression model, metrics, confusion matrix, ROC/PR curves, grid searches, train/tune buttons |
+| 3 Clustering | Assign a booking to a K-Means / GMM / DBSCAN segment, unified evaluation, PCA plots, cluster interpretation, tuning results, run buttons |
+| 4 Dimensionality Reduction | Regression with/without PCA; classification original vs PCA vs LDA |
+| 5 Model Comparison | Every model family, baseline vs tuned, and the deployed models |
 
-- `frozen_cohorts.npz`, `cohort_protocol.json`
-- `common_train_10000.csv`, `unique_train_profiles.csv`
-- `validation_rows.csv`, `validation_silhouette_2000.csv`
+## 3. Command-line interface
 
-`outputs/clustering_kmeans/review_fixes/`:
+```powershell
+python main.py analyze                                  # data validation + EDA tables/figures
+python main.py train    --task all                      # baseline models (regression, classification, clustering)
+python main.py tune     --task all                      # tuned models
+python main.py tune     --task classification --model random_forest --eval-test   # one-time test of the selected classifier
+python main.py evaluate --task all                      # comparison tables + figures for every task
+python main.py cluster  --algorithm kmeans --tuned
+python main.py reduce                                   # PCA and LDA experiments
+python main.py predict  --task regression               # predict a held-out test booking (or --row N)
+python main.py predict  --task classification
+python main.py test                                     # smoke tests
+```
 
-- `model_selection_protocol.json` (documented extra-search rule)
-- `kmeans_init_ninit_search.csv` (all 18 configurations)
-- `best_config.json`, `kmeans_k6_tuned.joblib`, `cluster_names.json`
-- `kmeans_baseline_vs_tuned.csv`, `full_silhouette_results.json`
-- `representation_full_validation.csv` (only if prior 30/70 model is present)
+`--task` is `regression | classification | clustering | all`; `--model` is one of
+`decision_tree random_forest xgboost` (regression), `logistic decision_tree random_forest` (classification),
+`kmeans gmm dbscan` (clustering).
 
-## Numbers reproduced from the available H2 project artifacts
+Every command runs a module in `src/`; the modules can also be run directly, e.g.
+`python -m src.regression.evaluation` (set `$env:PYTHONPATH = "."` first).
 
-| Result | k=3 baseline | k=6 preferred |
-|---|---:|---:|
-| Earlier 2,000-validation silhouette | 0.2334 | 0.3499 |
-| **Exact all-12,068-validation silhouette** | **0.234234** | **0.339620** |
-| Exact 10,000-train-cohort silhouette | 0.236601 | 0.331463 |
-| Full validation Davies–Bouldin | 1.746292 | 1.374329 |
-| Full train inertia | 19,701.515 | 13,094.305 |
+Trained models are **not** included in the submission ZIP (project rule).
+`python main.py train` + `python main.py tune` regenerate them into `artifacts/`.
 
-Under the new `k=6` grid with fixed reference sample and thresholds (mean seed
-ARI >= 0.95, smallest validation cluster >= 2.5%), the best eligible setting
-remains **`k-means++`, `n_init=10`, `random_state=42`**. A `n_init=1` candidate
-has high sampled silhouette but fails the seed-stability threshold.
+## 4. Repository structure
 
-Full validation on identical original 50/50 geometry also gave:
+```
+MLprojectasu/
+├── main.py                     CLI entry point
+├── data/                       raw/H2.csv, processed/, README.md
+├── src/
+│   ├── common/                 shared loading, audit, validation, eda.py
+│   ├── regression/             Task A - ADR
+│   │   ├── preprocessing.py    feature policy, grouped split, preprocessor
+│   │   ├── evaluation.py       MAE / MSE / RMSE / R2, baseline vs tuned, figures
+│   │   ├── baseline/models.py  Models A, B, C (Decision Tree, Random Forest, XGBoost)
+│   │   ├── tuned/models_tuned.py
+│   │   └── adr_*.py, tune_adr_models.py, outputs/   original ADR experiment code + results
+│   ├── classification/         Task B - IsCanceled (Logistic, Decision Tree, Random Forest)
+│   │   ├── preprocessing.py, evaluation.py, baseline/, tuned/
+│   ├── clustering/             Task C - K-Means, GMM, DBSCAN
+│   │   ├── preprocessing.py, evaluation.py, feature_analysis.py, visualization.py, baseline/, tuned/
+│   └── dimensionality/         pca.py, lda.py
+├── app/                        Streamlit GUI (streamlit_app.py + pages/)
+├── outputs/                    eda/, regression/, classification/, clustering/, dimensionality/
+├── artifacts/                  saved pipelines / models (generated locally, not in the ZIP)
+├── reports/                    Project_Report.md
+├── tests/                      test_project.py
+├── requirements.txt
+└── README.md
+```
 
-- 50/50 model labels: **0.339620**
-- 30/70 model labels: **0.350457**
+## 5. Final results
 
-This comparison does **not** establish whether the gap is sampling noise; a
-confidence analysis has not been run. Retaining 50/50 is a deliberate
-interpretability trade-off (a clearer short-notice segment), not a claim that
-it maximizes full-validation silhouette.
+| Task | Deployed model | Selection criterion | Result |
+|---|---|---|---|
+| Regression (ADR) | XGBoost (Tweedie 1.5), tuned, no PCA | Lowest validation RMSE | Val RMSE 16.02, R² 0.838 · **Test RMSE 15.99, MAE 9.43, R² 0.832** |
+| Classification (IsCanceled) | Random Forest, tuned | Highest validation F1 (tie-break ROC-AUC) | Val F1 0.758 · **Test F1 0.760, ROC-AUC 0.911, accuracy 0.814** |
+| Clustering | K-Means k = 6 (GMM k = 3, DBSCAN 2 clusters + noise compared) | Validation Silhouette, DBI, min. cluster size | K-Means val Silhouette 0.142, DBI 1.85 |
+| PCA / LDA | — | — | PCA lowered every supervised score; LDA (1 dim) ≈ original features for Logistic Regression |
 
-## Other review items still open
+Full tables: `outputs/regression/ADR_Evaluation_Summary.csv`,
+`outputs/classification/classification_model_comparison.csv`,
+`outputs/clustering/clustering_evaluation_summary.csv`, `outputs/dimensionality/`.
 
-Recommended extras: bootstrap training-resample stability, identical lead-time
-capping for the Groups drift check, version-pinned project dependencies,
-repository/commit provenance, final dedicated leakage-audit chapter, agreed
-ownership of PCA, and final cross-algorithm comparison, app, and held-out test.
+## 6. Leakage prevention (summary — details in the report)
 
-The shared 10,000-row cohort can be used later to refit **each** algorithm for
-apples-to-apples transductive comparison. Evaluating a model fitted on 55,548
-rows using those same 10,000 observations does not by itself establish a fair
-training-cohort comparison against Agglomerative.
+* **Regression** — prediction at reservation creation: excludes IsCanceled, ReservationStatus(Date),
+  AssignedRoomType, BookingChanges, DaysInWaitingList, DepositType, parking/special requests, Company.
+* **Classification** — prediction right after booking creation: excludes the outcome fields and every
+  field that can change later (`outputs/classification/feature_policy.json`).
+* **Clustering** — outcomes are never inputs nor used to tune hyperparameters.
+* Grouped splits keep duplicate bookings in one partition; preprocessing, PCA/LDA and tuning are fitted on
+  training data (CV folds) only; the test set is evaluated once after model selection.

@@ -20,7 +20,7 @@ PreviousBookingsNotCanceled,0.0,56,97.99311202870588,2.5141729321341084,22.81300
 ReservedRoomType,0.0,7,79.0656160406787,,,Keep,Passed screening and redundancy checks; missing=0.00%; dominant=79.07%; unique=7
 AssignedRoomType,0.0,8,72.026181503453,,,Remove,Later hotel assignment; missing=0.00%; dominant=72.03%; unique=8
 BookingChanges,0.0,14,87.04448331199625,,,Remove,Later booking changes; missing=0.00%; dominant=87.04%; unique=14
-DepositType,0.0,3,84.13242214969617,,,Remove,Closely tied to cancellation outcome; missing=0.00%; dominant=84.13%; unique=3
+DepositType,0.0,3,84.13242214969617,,,Keep,Passed screening and redundancy checks; missing=0.00%; dominant=84.13%; unique=3
 Agent,9.96952703799203,204,40.16660956742819,,,Remove,"Identifier, not a quantitative measurement; missing=9.97%; dominant=40.17%; unique=204"
 Company,95.349717809553,170,95.349717809553,,,Remove,"Identifier, not a quantitative measurement; missing=95.35%; dominant=95.35%; unique=170"
 DaysInWaitingList,0.0,105,95.83476081429525,,,Remove,Timing-sensitive waiting history; missing=0.00%; dominant=95.83%; unique=105
