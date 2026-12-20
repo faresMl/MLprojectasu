@@ -1,0 +1,3 @@
+Cluster,Samples,ADR_mean,LeadTime_mean,PreviousCancellations_mean,TotalGuests_mean,TotalNights_mean,TotalOfSpecialRequests_mean,ADR_median,LeadTime_median,PreviousCancellations_median,TotalGuests_median,TotalNights_median,TotalOfSpecialRequests_median
+0,50003,106.77607219446833,103.06015639061657,0.0,1.9336839789612623,2.916784992900426,0.5589264644121352,100.67,71.0,0.0,2.0,3.0,0.0
+1,3012,73.51683598937582,215.76460823373174,1.0,1.8190571049136786,2.3240371845949537,0.01693227091633466,62.8,269.0,1.0,2.0,2.0,0.0
