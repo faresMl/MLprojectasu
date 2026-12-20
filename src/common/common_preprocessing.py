@@ -1,152 +1,124 @@
-
+# Bring in pandas (the tool for working with tables) and call it "pd"
 import pandas as pd
 
 
+# Create a reusable function that opens the hotel data file by default
 def prepare_common_data(csv_path="data/raw/H2.csv"):
     """
-    Load and prepare the common H2 dataset.
+    Opens the H2 hotel dataset and does basic shared cleanup:
+    1. Loads the CSV file.
+    2. Cleans extra spaces in Agent and Company IDs.
+    3. Turns the text "NULL" into a real missing value.
+    4. Makes a separate checklist of weird/duplicate rows.
+    5. Keeps all original rows and columns untouched.
 
-    This function:
-    1. Reads the original CSV.
-    2. Normalizes Agent and Company identifiers.
-    3. Converts textual NULL markers into missing values.
-    4. Creates separate data-quality flags.
-    5. Preserves all rows and the original source columns.
-
-    It does not perform model-specific imputation,
-    encoding, scaling, or outlier removal.
+    WHY NOT fill missing numbers, scale values, or delete bad rows here?
+    - Prevents DATA LEAKAGE: this runs BEFORE splitting into train (study notes)
+      and test (final exam). Calculating averages/medians or scaling on the whole
+      table would let test-set info sneak into training.
+    - Different tasks, different rules: Regression, Classification, and Clustering
+      each handle missing values and outliers in their own way.
     """
 
-    # Read the CSV into a pandas DataFrame.
-    # This does not change the file stored on disk.
+    # Open the CSV file as a table called "df" (never changes the original file on disk)
     df = pd.read_csv(csv_path)
 
-    # Keep the initial dataset shape so that we can
-    # verify that preparation has not deleted rows
-    # or introduced additional source columns.
+    # Save the starting size (rows, columns) so we can check nothing was lost at the end
     original_shape = df.shape
 
     # ------------------------------------------------
-    # STEP 1: NORMALIZE MISSING IDENTIFIERS
+    # STEP 1: FIX THE "NULL" TEXT IN AGENT AND COMPANY
     # ------------------------------------------------
+    # Safe to do before train/test split because it checks one cell at a time
+    # (no row peeks at any other row, so zero data leakage).
 
+    # Repeat the same cleanup for both "Agent" and "Company" columns
     for column in ["Agent", "Company"]:
 
-        # Convert identifiers to pandas' nullable
-        # string type.
-        #
-        # These values represent category/ID labels,
-        # not continuous numerical quantities.
-        #
-        # .str.strip() removes whitespace at both ends.
-        # Example: " NULL  " becomes "NULL".
+        # .astype("string"): Treats every entry as text instead of a number
+        # (because Agent 9 and Company 40 are just ID labels, not numbers you do math on)
+        # .str.strip(): Removes extra spaces at both ends (e.g., " NULL " -> "NULL")
         values = df[column].astype("string").str.strip()
 
-        # Find strings that represent missing data.
-        #
-        # .str.upper() makes the comparison
-        # case-insensitive.
-        #
-        # .eq("NULL") identifies the NULL marker.
-        #
-        # .fillna(False) ensures an already-missing
-        # value is not treated as a matching string.
+        # Make a True/False checklist for rows that say "NULL"
+        # .str.upper(): Ignores small/capital letters ("null" == "NULL")
+        # .eq("NULL"): Marks True if the cell says "NULL", and False otherwise
+        # .fillna(False): Keeps already-empty cells as False
         null_mask = (
             values.str.upper()
             .eq("NULL")
             .fillna(False)
         )
 
-        # Count markers before replacing them.
-        # This provides evidence that our correction
-        # is actually detecting the expected records.
+        # Count how many True values (1 each) were found and print the total as proof
         print(
             f"{column} NULL markers found:",
             int(null_mask.sum())
         )
 
-        # Replace identified placeholders with pd.NA.
-        #
-        # .mask(condition, value) replaces values
-        # wherever condition is True.
-        #
-        # Genuine agency/company IDs remain unchanged
-        # except for surrounding whitespace removal.
+        # .mask(): Wherever the checklist is True, replace "NULL" with a real blank (pd.NA)
+        # Real Agent/Company IDs stay untouched (just without extra spaces)
         df[column] = values.mask(null_mask, pd.NA)
 
     # ------------------------------------------------
-    # STEP 2: CREATE DATA-QUALITY FLAGS
+    # STEP 2: MARK WEIRD / DUPLICATE ROWS (DO NOT DELETE)
     # ------------------------------------------------
 
-    # Create a separate DataFrame with the same
-    # row indices as the original dataset.
-    #
-    # Separating these flags avoids changing the
-    # original 31-column source schema.
+    # Make a separate True/False checklist table ("flags") with the exact same row numbers as df
+    # Keeping it separate means we don't mess up the original 31 columns of df
     flags = pd.DataFrame(index=df.index)
 
-    # Compute total guests for each reservation.
-    #
-    # axis=1: add values horizontally across columns.
-    #
-    # min_count=3: require all three guest counts.
-    # If Children is missing, total_guests stays missing.
+    # Add Adults + Children + Babies for each booking
+    # axis=1: add across the row (left to right)
+    # min_count=3: all 3 numbers must exist; if Children is blank, keep the total blank (don't fake it as 0)
     total_guests = df[
         ["Adults", "Children", "Babies"]
     ].sum(axis=1, min_count=3)
 
-    # Flag reservations without any recorded guests.
-    # We do not remove these records automatically.
+    # Flag 1: Bookings with 0 guests total (we only mark them, never auto-delete)
     flags["zero_guests"] = total_guests.eq(0)
 
-    # Flag incomplete guest-count information.
+    # Flag 2: Bookings where a guest count is missing (like missing Children)
     flags["missing_guest_count"] = total_guests.isna()
 
-    # Flag zero ADR values for investigation.
+    # Flag 3: Bookings where the room price (ADR) is 0 (free/complimentary stays or errors)
     flags["zero_adr"] = df["ADR"].eq(0)
 
-    # Identify unusually high ADR values.
-    #
-    # 500 is an exploratory threshold, not a
-    # justified threshold for deleting records.
+    # Flag 4: Bookings with a crazy high room price (ADR > 500)
+    # .gt(500) means "greater than 500" — just a warning sign to inspect, not a rule to delete
     flags["adr_above_500"] = df["ADR"].gt(500)
 
-    # Identify all rows belonging to duplicate groups.
-    #
-    # keep=False marks every occurrence, including
-    # the first occurrence of each identical row.
-    #
-    # IMPORTANT: This runs after identifier
-    # normalization, so counts may change if
-    # whitespace previously made rows appear unique.
+    # Flag 5: Bookings that are exact copies of another row
+    # keep=False marks EVERY copy (both the first one and the repeats) as True
+    # Runs AFTER Step 1 so extra spaces don't hide matching rows
     flags["in_duplicate_group"] = df.duplicated(
         keep=False
     )
 
     # ------------------------------------------------
-    # STEP 3: VERIFY DATA INTEGRITY
+    # STEP 3: SAFETY CHECK & RETURN BOTH TABLES
     # ------------------------------------------------
 
-    # Check that no records or source variables
-    # were added or removed.
+    # Safety check: stop with an error if any row or column was accidentally added or deleted
     assert df.shape == original_shape, (
         "Data shape changed unexpectedly."
     )
 
-    # Return the prepared data and quality flags
-    # as separate objects.
+    # Hand back two separate tables: the cleaned data (df) and the warning checklist (flags)
     return df, flags
 
 
+# Only runs if you run THIS file directly as a quick test
+# (skipped automatically when Regression, Classification, or Clustering import this function)
 if __name__ == "__main__":
 
-    # Execute the function using the default CSV path.
+    # Run the function on the default H2.csv file
     data, quality_flags = prepare_common_data()
 
-    # Show the resulting dataset dimensions.
+    # Print final rows and columns (should stay 79,330 x 31)
     print("\nDataset shape:", data.shape)
 
-    # Confirm that missing-value conversion worked.
+    # Count and print empty cells in these 4 columns to prove "NULL" was converted
     print("\nMissing values after NULL conversion:")
     print(
         data[
@@ -154,9 +126,9 @@ if __name__ == "__main__":
         ].isna().sum()
     )
 
-    # Show how many rows meet each quality condition.
+    # Count and print how many rows triggered each of the 5 warning flags
     print("\nQuality-flag counts:")
     print(quality_flags.sum())
 
-    # Confirm that no file-writing operation occurred.
+    # Confirm the original H2.csv file on disk was never overwritten
     print("\nOriginal H2.csv was not modified.")
