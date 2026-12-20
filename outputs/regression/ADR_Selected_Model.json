@@ -1,0 +1,15 @@
+{
+  "Selected_Model": "XGBoost",
+  "Model_Key": "xgboost",
+  "Configuration": "Tuned",
+  "Selection_Criterion": "lowest validation RMSE",
+  "Artifact": "artifacts/regression/ADR_xgboost_Tuned_Pipeline.joblib",
+  "Validation_MAE": 9.518032372796931,
+  "Validation_MSE": 256.766551890506,
+  "Validation_RMSE": 16.023936841191865,
+  "Validation_R2": 0.837840160044123,
+  "Test_MAE": 9.429878159849261,
+  "Test_MSE": 255.74126055589522,
+  "Test_RMSE": 15.99191234830579,
+  "Test_R2": 0.8315601995525521
+}
